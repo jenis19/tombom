@@ -1,0 +1,26 @@
+{
+  "sections": {
+    "hero_glass": {
+      "type": "hero-video-glass",
+      "settings": {
+        "heading": "Step Into the Future",
+        "subheading": "Experience the next evolution of footwear design. Liquid comfort, solid style."
+      }
+    },
+    "featured_collection": {
+       "type": "featured-shoes-row",
+       "settings": {
+         "title": "The Collection"
+       }
+    },
+    "newsletter": {
+       "type": "newsletter-glass",
+       "settings": {}
+    }
+  },
+  "order": [
+    "hero_glass",
+    "featured_collection",
+    "newsletter"
+  ]
+}

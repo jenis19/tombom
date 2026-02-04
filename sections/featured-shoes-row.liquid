@@ -1,0 +1,122 @@
+{% schema %}
+{
+  "name": "Featured Shoes Row",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "The Collection"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Featured Shoes Row"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="section-featured py-20 px-8 bg-gray-50">
+  <div class="max-w-7xl mx-auto">
+    <h2 class="text-4xl text-center mb-16 font-heading">{{ section.settings.title }}</h2>
+    
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+      <!-- Product 1 -->
+      <div class="product-card-glass group opacity-0 translate-y-10" id="card-1">
+        <div class="relative overflow-hidden rounded-2xl aspect-square mb-6 bg-gray-200">
+          <img 
+            src="{{ 'shoe-specter.png' | asset_url }}" 
+            alt="Specter X"
+            class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"
+          >
+          <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Specter X</h3>
+        <p class="text-gray-600 mb-4">Matte Black Runner</p>
+        <p class="text-xl font-bold text-accent">$189.00</p>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card-glass group opacity-0 translate-y-10" id="card-2">
+        <div class="relative overflow-hidden rounded-2xl aspect-square mb-6 bg-gray-200">
+          <img 
+            src="{{ 'shoe-aura.png' | asset_url }}" 
+            alt="Aura Gold"
+            class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"
+          >
+           <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Aura Gold</h3>
+        <p class="text-gray-600 mb-4">Premium Lifestyle</p>
+        <p class="text-xl font-bold text-accent">$249.00</p>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card-glass group opacity-0 translate-y-10" id="card-3">
+        <div class="relative overflow-hidden rounded-2xl aspect-square mb-6 bg-gray-200">
+           <img 
+            src="{{ 'shoe-nebula.png' | asset_url }}" 
+            alt="Nebula"
+            class="w-full h-full object-cover transform transition-transform duration-700 group-hover:scale-110"
+          >
+           <div class="absolute inset-0 bg-black/20 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+        </div>
+        <h3 class="text-2xl font-bold mb-2">Nebula</h3>
+        <p class="text-gray-600 mb-4">Iridescent High-Top</p>
+        <p class="text-xl font-bold text-accent">$219.00</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { animate, inView, stagger } from "https://cdn.skypack.dev/motion";
+  
+  inView(".section-featured", ({ target }) => {
+    animate(
+      ".product-card-glass", 
+      { opacity: [0, 1], y: [50, 0] }, 
+      { delay: stagger(0.2), duration: 0.8, easing: "ease-out" }
+    );
+  });
+</script>
+
+<style>
+.section-featured {
+  padding: 5rem 2rem;
+  background-color: #FAFAF9;
+}
+
+.product-card-glass {
+  padding: 1rem;
+  border-radius: 1rem;
+  transition: all 0.3s ease;
+}
+
+.product-card-glass:hover {
+  transform: translateY(-10px);
+}
+
+.text-accent {
+  color: #CA8A04;
+}
+
+.aspect-square {
+  aspect-ratio: 1 / 1;
+}
+
+.grid {
+  display: grid;
+}
+
+@media (min-width: 768px) {
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.gap-8 {
+  gap: 2rem;
+}
+</style>
