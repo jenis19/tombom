@@ -1,0 +1,61 @@
+{% schema %}
+{
+  "name": "Announcement Marquee",
+  "settings": [
+    {
+      "type": "text",
+      "id": "text",
+      "label": "Text",
+      "default": "WALK ON LIQUID • FUTURE OF FOOTWEAR • FREE SHIPPING WORLDWIDE • "
+    },
+    {
+      "type": "color",
+      "id": "bg_color",
+      "label": "Background Color",
+      "default": "#1C1917"
+    },
+    {
+      "type": "color",
+      "id": "text_color",
+      "label": "Text Color",
+      "default": "#CA8A04"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Announcement Marquee"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="marquee-container overflow-hidden whitespace-nowrap py-3 relative z-50" style="background-color: {{ section.settings.bg_color }}; color: {{ section.settings.text_color }};">
+  <div class="marquee-content inline-block text-sm font-bold tracking-[0.2em] uppercase">
+    <!-- Duplicate content for seamless loop -->
+    <span class="mx-4">{{ section.settings.text }}</span>
+    <span class="mx-4">{{ section.settings.text }}</span>
+    <span class="mx-4">{{ section.settings.text }}</span>
+    <span class="mx-4">{{ section.settings.text }}</span>
+    <span class="mx-4">{{ section.settings.text }}</span>
+    <span class="mx-4">{{ section.settings.text }}</span>
+    <span class="mx-4">{{ section.settings.text }}</span>
+    <span class="mx-4">{{ section.settings.text }}</span>
+  </div>
+</div>
+
+<script type="module">
+  import { animate } from "https://cdn.skypack.dev/motion";
+  
+  const marquee = document.querySelector('.marquee-content');
+  
+  // Infinite scroll animation
+  animate(
+    marquee,
+    { x: ["0%", "-50%"] },
+    { 
+      duration: 20, 
+      ease: "linear", 
+      repeat: Infinity 
+    }
+  );
+</script>

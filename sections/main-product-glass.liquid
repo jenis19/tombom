@@ -1,0 +1,149 @@
+{% schema %}
+{
+  "name": "Product Glass",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_share",
+      "label": "Show Share Button",
+      "default": true
+    }
+  ],
+  "presets": [
+    {
+      "name": "Product Glass"
+    }
+  ]
+}
+{% endschema %}
+
+<div class="product-glass-page min-h-screen bg-bg text-text pt-24 pb-12">
+  <div class="max-w-7xl mx-auto px-4 md:px-8 grid grid-cols-1 lg:grid-cols-2 gap-12">
+    
+    <!-- Left: Gallery (Scrolls) -->
+    <div class="product-gallery space-y-4">
+      {% if product.media.size > 0 %}
+        {% for media in product.media %}
+          <div class="glass-panel overflow-hidden rounded-2xl media-item opacity-0 translate-y-8">
+            <img 
+              src="{{ media | image_url: width: 1000 }}" 
+              alt="{{ media.alt | escape }}" 
+              class="w-full h-auto object-cover transform hover:scale-105 transition-transform duration-700"
+              loading="lazy"
+            >
+          </div>
+        {% endfor %}
+      {% else %}
+        <!-- Fallback if no images -->
+        <div class="glass-panel overflow-hidden rounded-2xl aspect-square flex items-center justify-center bg-gray-100">
+          <span class="text-gray-400">No image available</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Right: Product Info (Sticky) -->
+    <div class="product-info relative">
+      <div class="sticky top-32 glass-panel p-8 rounded-2xl">
+        <div class="mb-2 text-accent font-bold tracking-widest uppercase text-sm">New Release</div>
+        <h1 class="text-5xl font-heading mb-4 leading-tight">{{ product.title | default: 'Specter X' }}</h1>
+        
+        <div class="price text-3xl font-bold mb-6">
+          {{ product.price | default: 18900 | money }}
+        </div>
+
+        <div class="prose prose-lg text-gray-600 mb-8 font-body">
+          {{ product.description | default: "Experience the future of footwear. Engineered with liquid-glass precision and aerospace-grade materials." }}
+        </div>
+
+        {% form 'product', product %}
+          <div class="quantity-wrapper mb-6">
+            <label for="Quantity" class="block text-sm font-bold mb-2">Quantity</label>
+            <input type="number" id="Quantity" name="quantity" value="1" min="1" class="w-20 p-2 border rounded-lg bg-white/50">
+          </div>
+          
+          <input type="hidden" name="id" value="{{ product.selected_or_first_available_variant.id }}">
+          
+          <button type="submit" class="btn-luxury w-full py-4 text-lg mb-4 hover:scale-[1.02] active:scale-[0.98] transition-transform">
+            Add to Cart
+          </button>
+        {% endform %}
+
+        <!-- Accordion Tech Specs -->
+        <div class="tech-specs mt-8 border-t border-gray-200 pt-6">
+          <div class="accordion-item border-b border-gray-100 pb-4">
+            <button class="flex justify-between items-center w-full text-left font-bold text-lg py-2 accordion-trigger">
+              <span>Tech Specs</span>
+              <span class="transform transition-transform duration-300">↓</span>
+            </button>
+            <div class="accordion-content hidden text-gray-600 mt-2">
+              <ul class="list-disc pl-5 space-y-1">
+                <li>Weight: 240g (Size 9)</li>
+                <li>Midsole: Liquid Foam™</li>
+                <li>Upper: Nanoknit Mesh</li>
+                <li>Drop: 8mm</li>
+              </ul>
+            </div>
+          </div>
+          
+           <div class="accordion-item border-b border-gray-100 py-4">
+            <button class="flex justify-between items-center w-full text-left font-bold text-lg py-2 accordion-trigger">
+              <span>Shipping & Returns</span>
+              <span class="transform transition-transform duration-300">↓</span>
+            </button>
+            <div class="accordion-content hidden text-gray-600 mt-2">
+              <p>Free orbital shipping on all orders over $200. 30-day return policy for unworn items.</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  import { animate, inView, stagger } from "https://cdn.skypack.dev/motion";
+  
+  // Gallery Stagger In
+  inView(".product-gallery", () => {
+    animate(
+      ".media-item",
+      { opacity: [0, 1], y: [30, 0] },
+      { delay: stagger(0.1), duration: 0.6, easing: "ease-out" }
+    );
+  });
+
+  // Simple Accordion Logic with Slide
+  document.querySelectorAll('.accordion-trigger').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const content = trigger.nextElementSibling;
+      const arrow = trigger.querySelector('span:last-child');
+      
+      const isHidden = content.classList.contains('hidden');
+      
+      if (isHidden) {
+        content.classList.remove('hidden');
+        arrow.style.transform = 'rotate(180deg)';
+        animate(content, { height: [0, content.scrollHeight], opacity: [0, 1] }, { duration: 0.3 });
+      } else {
+        arrow.style.transform = 'rotate(0deg)';
+        animate(content, { height: [content.scrollHeight, 0], opacity: [1, 0] }, { duration: 0.3 }).finished.then(() => {
+          content.classList.add('hidden');
+        });
+      }
+    });
+  });
+</script>
+
+<style>
+.sticky {
+  position: sticky;
+  top: 2rem;
+}
+.glass-panel {
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+}
+</style>

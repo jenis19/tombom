@@ -1,0 +1,112 @@
+<div 
+  class="cart-drawer-overlay fixed inset-0 z-[999] bg-black/40 backdrop-blur-sm opacity-0 pointer-events-none transition-opacity duration-300"
+  id="cart-drawer-overlay"
+></div>
+
+<div 
+  class="cart-drawer fixed top-0 right-0 h-full w-full max-w-[400px] z-[1000] glass-drawer transform translate-x-full transition-transform duration-500 ease-[cubic-bezier(0.19,1,0.22,1)]"
+  id="cart-drawer"
+>
+  <div class="flex flex-col h-full">
+    
+    <!-- Header -->
+    <div class="p-6 border-b border-white/20">
+      <div class="flex justify-between items-center mb-4">
+        <h2 class="text-2xl font-heading font-bold">Your Bag</h2>
+        <button id="close-cart" class="text-2xl hover:text-accent transition-colors">&times;</button>
+      </div>
+
+      <!-- Free Shipping Bar -->
+      <div class="free-shipping-container">
+        <p class="text-sm mb-2" id="shipping-text">Spend <span class="text-accent font-bold">$50.00</span> more for free shipping</p>
+        <div class="h-2 w-full bg-gray-200 rounded-full overflow-hidden">
+          <div class="h-full bg-accent transition-all duration-1000 w-[0%]" id="shipping-progress"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Cart Items -->
+    <div class="flex-1 overflow-y-auto p-6 space-y-6" id="cart-items-container">
+      {% if cart.item_count > 0 %}
+        {% for item in cart.items %}
+          <div class="cart-item flex gap-4">
+            <div class="w-20 h-20 rounded-lg overflow-hidden glass-panel shrink-0">
+              <img src="{{ item.image | image_url: width: 200 }}" class="w-full h-full object-cover">
+            </div>
+            <div class="flex-1">
+              <h3 class="font-bold">{{ item.product.title }}</h3>
+              <p class="text-sm text-gray-500 mb-1">{{ item.variant.title }}</p>
+              <div class="flex justify-between items-center">
+                <p class="font-bold">{{ item.price | money }}</p>
+                <div class="flex items-center gap-2 text-sm border border-gray-300 rounded px-2">
+                   <span>{{ item.quantity }}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        {% endfor %}
+      {% else %}
+        <div class="h-full flex flex-col items-center justify-center text-center">
+          <p class="text-lg text-gray-500 mb-4">Your bag is empty</p>
+          <a href="/collections/all" class="btn-luxury inline-block text-sm px-6 py-2">Start Shopping</a>
+        </div>
+      {% endif %}
+    </div>
+
+    <!-- Footer -->
+    <div class="p-6 border-t border-white/20 bg-white/50 backdrop-blur-md">
+      <div class="flex justify-between mb-2">
+        <span>Subtotal</span>
+        <span class="font-bold">{{ cart.total_price | money }}</span>
+      </div>
+      <p class="text-xs text-gray-500 mb-4">Shipping & taxes calculated at checkout</p>
+      <form action="/cart" method="post" id="cart-drawer-form">
+        <button type="submit" name="checkout" class="btn-luxury w-full py-4 text-lg">Checkout</button>
+      </form>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const overlay = document.getElementById('cart-drawer-overlay');
+  const drawer = document.getElementById('cart-drawer');
+  const closeBtn = document.getElementById('close-cart');
+  const progress = document.getElementById('shipping-progress');
+  
+  // Simulated Cart Logic for Demo
+  const total = {{ cart.total_price }} / 100;
+  const threshold = 200;
+  const percentage = Math.min((total / threshold) * 100, 100);
+  
+  if (progress) {
+    setTimeout(() => {
+      progress.style.width = percentage + '%';
+    }, 500);
+  }
+
+  function openCart() {
+    overlay.classList.remove('opacity-0', 'pointer-events-none');
+    drawer.classList.remove('translate-x-full');
+  }
+
+  function closeCart() {
+    overlay.classList.add('opacity-0', 'pointer-events-none');
+    drawer.classList.add('translate-x-full');
+  }
+
+  closeBtn.addEventListener('click', closeCart);
+  overlay.addEventListener('click', closeCart);
+  
+  // Listen for open events
+  document.addEventListener('open:cart', openCart);
+</script>
+
+<style>
+.glass-drawer {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: -10px 0 30px rgba(0,0,0,0.1);
+}
+</style>
